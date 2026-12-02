@@ -156,12 +156,13 @@ Node.js 標準の `node:test` と `node:assert/strict` を用いて、外部依�
 - オフラインデモ応答・依頼パッケージ生成・設計書テンプレート生成
 - GitHub Issue 起票の入力バリデーションおよびリクエスト構築
 
-### GitHub Actions パイプライン（`.github/workflows/deploy-pages.yml`）
+### GitHub Pages 配信構成
 
-`main` ブランチへの push 時に自動実行されます。
+本アプリはビルド工程を持たない純粋な静的サイト（Pure HTML / CSS / ES Modules）であるため、GitHub Pages のブランチ配信（`gh-pages` ブランチのルート `/`＋`.nojekyll`）で常時公開しています。
 
-1. **`test` ジョブ**: Node.js 22 上で `node --test tests/*.test.mjs` を実行。
-2. **`deploy` ジョブ**: テスト合格後、`index.html`, `assets/`, `css/`, `js/` および `.nojekyll` を静的アーティファクトとしてまとめ、`actions/deploy-pages@v4` で GitHub Pages へ自動公開。
+- **公開 URL**: https://nuetaro.github.io/gemini-antigravity-hub/
+- **`.nojekyll`**: Jekyll 変換を無効化し、すべての静的アセットと ES Modules をそのまま配信します。
+- **更新手順**: テスト（`node --test tests/*.test.mjs`）実行後、変更を `gh-pages` ブランチへ反映すると GitHub Pages が自動で再デプロイされます。
 
 ---
 

@@ -76,9 +76,7 @@ gemini-antigravity-hub/
 ├── docs/
 │   ├── DESIGN.md                     # アーキテクチャ・設計書
 │   └── USER_GUIDE.md                 # 詳細利用ガイド・トラブルシューティング
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml          # 自動テスト ＆ GitHub Pages デプロイワークフロー
+├── .nojekyll                         # GitHub Pages 静的配信用設定
 ├── LICENSE                           # MIT License
 └── README.md
 ```
